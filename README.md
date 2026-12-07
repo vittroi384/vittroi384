@@ -38,7 +38,7 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 
 - **현업 요청 반영**: 전환 뒤 들어온 요청 22건을 요청 대장으로 받아 우선순위를 정하고, 반영 결과를 공유하며 버전별로 배포
 - **금액 스냅샷**: 단가표가 바뀌어도 확정된 강의 금액은 그대로. 단가표는 시행일 기준 버전 테이블로 관리하고, 운영 중 단가 변경 요청도 새 버전 추가로 처리
-- **시트 → DB 이전 검증**: 시트 값과 재계산 값을 대조하는 추출 스크립트, 558건 불일치 0으로 전환
+- **시트 → DB 이전 검증**: 시트 값과 재계산 값을 대조하는 추출 스크립트로 558건 불일치 0건을 확인한 뒤 전환
 - **NestJS 재구현**: 정산 핵심을 REST API로 다시 작성. 월 정산 잠금은 advisory lock으로 직렬화, 감사 로그는 같은 트랜잭션에 기록 (단위 32 · e2e 13 · ADR 3)
 - **Stack**: `Next.js 15` `TypeScript` `Drizzle ORM` `PostgreSQL` `NestJS` `TypeORM` `Docker` `AWS`
 - 저장소: [`tutor-pay`](https://github.com/vittroi384/tutor-pay) · [`tutorpay-api-nest`](https://github.com/vittroi384/tutorpay-api-nest)
@@ -92,8 +92,8 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 | [`btc-trading-bot`](https://github.com/vittroi384/btc-trading-bot) | 업비트 시세 수집 → 가공 → 품질검사 데이터 파이프라인 + 모의매매 봇 |
 | [`fine`](https://github.com/vittroi384/fine) | 벌금형 소셜 습관 챌린지 앱 MVP — Expo + Supabase(RLS·Edge Functions) |
 | [`script-to-speech`](https://github.com/vittroi384/script-to-speech) | 대본 각 줄을 mp3로 만드는 데스크톱 TTS 도구 |
-| [`file-auto-sort`](https://github.com/vittroi384/file-auto-sort) | 이름 기반 파일 자동 분류 Windows 트레이 유틸 |
-| [`oci-arm-grab`](https://github.com/vittroi384/oci-arm-grab) | 클라우드 무료 인스턴스 확보 자동 재시도 GitHub Actions 워크플로 |
+| [`file-auto-sort`](https://github.com/vittroi384/file-auto-sort) | 파일 이름으로 자동 분류하는 Windows 트레이 유틸리티 |
+| [`oci-arm-grab`](https://github.com/vittroi384/oci-arm-grab) | 클라우드 무료 인스턴스 생성을 자동으로 재시도하는 GitHub Actions 워크플로 |
 
 ---
 
