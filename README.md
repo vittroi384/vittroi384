@@ -50,13 +50,13 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 - **권한 모델**: 로그인 없이 anon 키 하나. 개인정보 테이블은 RLS로 막고 security definer RPC로만 접근
 - **치팅 방지는 서버에서**: QR마다 비밀 토큰, 같은 사람 도장 간격 90초
 - **결과**: 참여 약 6,100~8,100명(추정) · 도장 6,250건 · 피크 분당 49건을 장애 없이 처리 · 운영 만족도 96%
-- **검증**: 행사 전 재현 테스트로 42건 수정 · 지속 테스트 35,314 요청 에러 0, p95 73ms
+- **검증**: 행사 전 재현 테스트로 43건 중 42건 수정 · 지속 테스트 35,314 요청 에러 0, p95 73ms
 - **Stack**: `Vanilla JS` `Supabase (Postgres · RPC · RLS)` `Vercel` `Playwright`
 - 저장소: [`wonju-stamp-rally`](https://github.com/vittroi384/wonju-stamp-rally)
 
 ### GetQRMaker — 무료 QR 코드 생성기 · `공개 서비스` [getqrmaker.com](https://getqrmaker.com)
 
-URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 언어 웹서비스. Oracle Cloud 무료 티어 + Cloudflare, 운영비 0원.
+URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 언어 웹서비스. Oracle Cloud 무료 티어 + Cloudflare, 서버 비용 0원(도메인만 연 1만 원대).
 
 - **정적 QR 원칙**: QR에 사용자 내용만 담아 서버가 멈춰도 인쇄물은 계속 동작 (ADR로 기록)
 - **관리자 3중 잠금**: 비밀 입구 URL + TOTP 직접 구현 + IP 허용목록
@@ -66,7 +66,7 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 
 ### Drive RAG 챗봇 — 사내 문서 기반 질의응답 · `회사 GCP 운영`
 
-사내 Google Drive / GCS 문서를 근거로만 답하는 RAG 챗봇.
+사내 GCS 문서를 근거로만 답하도록 한 RAG 챗봇(Drive 파일명 검색은 로컬 한정).
 
 - **파이프라인**: 후보 검색 → Gemini 재정렬 top-5 → 생성 → 근거 여부(grounded) 기록, 답변마다 근거 문서 링크
 - **검색 백엔드 추상화**: 인터페이스 뒤로 구현을 숨겨 백엔드 교체를 설정 한 줄로
