@@ -13,7 +13,7 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 
 | | |
 |---|---|
-| **실사용 시스템** | 사내: 강사 정산(TutorPay, 강의 1,142건) · 입찰공고 ETL · 문서 RAG 챗봇 / 학교: 급식 알레르기 판별(1개교) |
+| **실사용 시스템** | 사내: 강사 정산(TutorPay, 강의 1,142건) · 입찰공고 영업관리(v4.0) · 문서 RAG 챗봇 / 학교: 급식 알레르기 판별(1개교) |
 | **행사 운영** | 교육청 축전 스탬프 랠리 — 참여 약 6,100~8,100명(추정) · 도장 6,250건 · 장애 없이 운영 · 이후 행사 3개를 합쳐 방문객 약 1만 명 |
 | **공개 서비스** | GetQRMaker([getqrmaker.com](https://getqrmaker.com)) · LocalConvert([convert.getqrmaker.com](https://convert.getqrmaker.com)) — 10개 언어 |
 | **현업 요청 반영** | TutorPay 전환 뒤 담당자 3명의 요청 22건을 대장으로 관리하고, 반영 결과를 공유하며 버전별(v0.1~v0.12)로 배포 · 설계 결정은 ADR로 기록 |
@@ -78,7 +78,7 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 
 ## 실무
 
-- **입찰공고 자동화 ETL** · `사내 운영` — 6개 공공기관 Open API를 6시간마다 수집해 단일 스키마로 정규화. 영업팀의 공고 검색이 하루 30분~1시간에서 한 달 약 1시간으로 줄어듦(사업팀장 확인). 기관별 장애 격리 + 재시도, 중복 실행 잠금. `Apps Script` `Sheets` `Looker Studio` · 비공개
+- **입찰공고 자동화·영업관리 v4.0** · `사내 운영` — 공공 API·기관 게시판 12곳의 입찰·지원사업 공고를 1시간마다 모아 회사 관련만 추천하고, 관심 → 검토 → 제출 → 수주까지 관리. 2026.05부터 영업팀 사용, 공고 검색이 하루 30분~1시간에서 한 달 약 1시간으로 줄어듦(사업팀장 확인). Apps Script(v2.0) → GCP(v3.0) → AWS 통합(v3.x)을 거쳐 Spring Boot로 재구축, 출처별 독립 수집·멱등 적재, 자동 시험 286개. `Java 21` `Spring Boot` `PostgreSQL` `Flyway` `Docker` `AWS` · 저장소: [`bid-collector-public`](https://github.com/vittroi384/bid-collector-public)(공개판)
 - **KOSHA 작업환경 종합관리 플랫폼** · `공공 SI` — (주)아이티아이즈 일·학습 병행(2023.08~2024.02). 공지·자료실·팝업·환기수준 모니터링 4개 모듈을 화면부터 DB까지 구현. `Java` `Spring` `MyBatis` `PostgreSQL`
 
 ---
