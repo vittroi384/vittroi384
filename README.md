@@ -3,7 +3,7 @@
 # 안녕하세요, 개발자 전학수입니다
 
 **현업이 매일 쓰는 사내 시스템을 설계부터 배포·운영까지 만드는 백엔드 개발자입니다.**
-TypeScript · Python · PostgreSQL · Docker · AWS · GCP
+Java 21 · Spring Boot · PostgreSQL · TypeScript · Python · Docker · AWS · GCP
 
 </div>
 
@@ -45,15 +45,15 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 
 ### 입찰공고 자동화·영업관리 — 공고 수집부터 영업 진행까지 · `사내 실사용 · v4.0`
 
-<img src="https://raw.githubusercontent.com/vittroi384/bid-collector-public/main/assets/login.gif" alt="영업관리 로그인 화면" width="70%">
+<img src="https://raw.githubusercontent.com/vittroi384/bid-collector-public/main/assets/notices.png" alt="영업관리 공고 목록 화면" width="70%">
 
 영업팀이 2026.05부터 쓰는 사내 영업관리 시스템. 공공 API·기관 게시판 12곳의 입찰·지원사업 공고를 1시간마다 모아 회사 관련 공고만 추천하고, 관심 → 검토 → 제출 → 수주까지 관리합니다. 공고 검색이 하루 30분~1시간에서 한 달 약 1시간으로 줄었습니다(사업팀장 확인). Apps Script(v2.0) → GCP(v3.0) → AWS 통합(v3.x)을 거쳐 v4.0에서 Spring Boot로 다시 만들었습니다.
 
 - **출처별 독립 수집**: 출처마다 트랜잭션·실행 기록을 따로 두어 한 기관 장애가 다른 수집을 막지 않음. `(source, source_key)` upsert + 구간 60분 겹침으로 멱등 적재
-- **"회사 관련" 정의 한 곳**: 1주 약 1만 3천 건 중 1,685건만 기본 표시, 목록·통계·엑셀·달력이 같은 기준을 공유
+- **"회사 관련" 정의 한 곳**: 1주 수집 약 1만 3천 건 중 회사 관련 1,685건만 기본 표시, 목록·통계·엑셀·달력이 같은 기준을 공유
 - **명세보다 실제 응답**: 7일 구간 거부·오류 응답 형식 차이를 실측해 맞춤, 마감일은 상세 → hwpx → PDF → OCR 순으로 보완
-- **검증**: 자동 시험 286개(Testcontainers PostgreSQL 통합 시험 포함) · 5개 화면 폭에서 UI 점검
-- **Stack**: `Java 21` `Spring Boot 4` `PostgreSQL 17` `Flyway` `three.js` `Docker` `AWS`
+- **검증**: 자동 테스트 286개(Testcontainers PostgreSQL 통합 테스트 포함) · 5개 화면 폭에서 UI 점검
+- **Stack**: `Java 21` `Spring Boot 4.2` `PostgreSQL 17` `Flyway` `three.js` `Docker` `AWS`
 - 저장소: [`bid-collector-public`](https://github.com/vittroi384/bid-collector-public) (공개판, 영업 기준 키워드·가중치는 예시 값)
 
 ### 부스 QR 스탬프 랠리 — 행사 방문객 앱 + 운영 대시보드 · `2026.10 행사 운영`
