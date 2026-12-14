@@ -43,6 +43,19 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 - **Stack**: `Next.js 15` `TypeScript` `Drizzle ORM` `PostgreSQL` `NestJS` `TypeORM` `Docker` `AWS`
 - 저장소: [`tutor-pay`](https://github.com/vittroi384/tutor-pay) · [`tutorpay-api-nest`](https://github.com/vittroi384/tutorpay-api-nest)
 
+### 입찰공고 자동화·영업관리 — 공고 수집부터 영업 진행까지 · `사내 실사용 · v4.0`
+
+<img src="https://raw.githubusercontent.com/vittroi384/bid-collector-public/main/assets/login.gif" alt="영업관리 로그인 화면" width="70%">
+
+영업팀이 2026.05부터 쓰는 사내 영업관리 시스템. 공공 API·기관 게시판 12곳의 입찰·지원사업 공고를 1시간마다 모아 회사 관련 공고만 추천하고, 관심 → 검토 → 제출 → 수주까지 관리합니다. 공고 검색이 하루 30분~1시간에서 한 달 약 1시간으로 줄었습니다(사업팀장 확인). Apps Script(v2.0) → GCP(v3.0) → AWS 통합(v3.x)을 거쳐 v4.0에서 Spring Boot로 다시 만들었습니다.
+
+- **출처별 독립 수집**: 출처마다 트랜잭션·실행 기록을 따로 두어 한 기관 장애가 다른 수집을 막지 않음. `(source, source_key)` upsert + 구간 60분 겹침으로 멱등 적재
+- **"회사 관련" 정의 한 곳**: 1주 약 1만 3천 건 중 1,685건만 기본 표시, 목록·통계·엑셀·달력이 같은 기준을 공유
+- **명세보다 실제 응답**: 7일 구간 거부·오류 응답 형식 차이를 실측해 맞춤, 마감일은 상세 → hwpx → PDF → OCR 순으로 보완
+- **검증**: 자동 시험 286개(Testcontainers PostgreSQL 통합 시험 포함) · 5개 화면 폭에서 UI 점검
+- **Stack**: `Java 21` `Spring Boot 4` `PostgreSQL 17` `Flyway` `three.js` `Docker` `AWS`
+- 저장소: [`bid-collector-public`](https://github.com/vittroi384/bid-collector-public) (공개판, 영업 기준 키워드·가중치는 예시 값)
+
 ### 부스 QR 스탬프 랠리 — 행사 방문객 앱 + 운영 대시보드 · `2026.10 행사 운영`
 
 교육청 주최 수학·과학 축전(부스 95개)용 웹앱. 부스마다 사람을 두는 대신 고정 QR과 서버 검증으로 도장을 찍고, 완주하면 설문 → 교환권 → 수령까지 앱 안에서 이어집니다.
@@ -54,16 +67,6 @@ TypeScript · Python · PostgreSQL · Docker · AWS · GCP
 - **Stack**: `Vanilla JS` `Supabase (Postgres · RPC · RLS)` `Vercel` `Playwright`
 - 저장소: [`wonju-stamp-rally`](https://github.com/vittroi384/wonju-stamp-rally)
 
-### GetQRMaker — 무료 QR 코드 생성기 · `공개 서비스` [getqrmaker.com](https://getqrmaker.com)
-
-URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 언어 웹서비스. Oracle Cloud 무료 티어 + Cloudflare, 서버 비용 0원(도메인만 연 1만 원대).
-
-- **정적 QR 원칙**: QR에 사용자 내용만 담아 서버가 멈춰도 인쇄물은 계속 동작 (ADR로 기록)
-- **관리자 3중 잠금**: 비밀 입구 URL + TOTP 직접 구현 + IP 허용목록
-- **검증**: 단위 194 · Playwright E2E 44 · GitHub Actions CI · ADR 9
-- **Stack**: `Next.js 16` `TypeScript` `Drizzle ORM` `PostgreSQL` `Docker` `Caddy` `Oracle Cloud`
-- 저장소: [`qr-web`](https://github.com/vittroi384/qr-web)
-
 ### Drive RAG 챗봇 — 사내 문서 기반 질의응답 · `회사 GCP 운영`
 
 사내 GCS 문서를 근거로만 답하도록 한 RAG 챗봇(Drive 파일명 검색은 로컬 한정).
@@ -74,11 +77,20 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 - **Stack**: `FastAPI` `Python` `Vertex AI` `Gemini` `Firestore` `Cloud Run`
 - 저장소: [`drive-chatbot`](https://github.com/vittroi384/drive-chatbot)
 
+### GetQRMaker — 무료 QR 코드 생성기 · `공개 서비스` [getqrmaker.com](https://getqrmaker.com)
+
+URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 언어 웹서비스. Oracle Cloud 무료 티어 + Cloudflare, 서버 비용 0원(도메인만 연 1만 원대).
+
+- **정적 QR 원칙**: QR에 사용자 내용만 담아 서버가 멈춰도 인쇄물은 계속 동작 (ADR로 기록)
+- **관리자 3중 잠금**: 비밀 입구 URL + TOTP 직접 구현 + IP 허용목록
+- **검증**: 단위 194 · Playwright E2E 44 · GitHub Actions CI · ADR 9
+- **Stack**: `Next.js 16` `TypeScript` `Drizzle ORM` `PostgreSQL` `Docker` `Caddy` `Oracle Cloud`
+- 저장소: [`qr-web`](https://github.com/vittroi384/qr-web)
+
 ---
 
 ## 실무
 
-- **입찰공고 자동화·영업관리 v4.0** · `사내 운영` — 공공 API·기관 게시판 12곳의 입찰·지원사업 공고를 1시간마다 모아 회사 관련만 추천하고, 관심 → 검토 → 제출 → 수주까지 관리. 2026.05부터 영업팀 사용, 공고 검색이 하루 30분~1시간에서 한 달 약 1시간으로 줄어듦(사업팀장 확인). Apps Script(v2.0) → GCP(v3.0) → AWS 통합(v3.x)을 거쳐 Spring Boot로 재구축, 출처별 독립 수집·멱등 적재, 자동 시험 286개. `Java 21` `Spring Boot` `PostgreSQL` `Flyway` `Docker` `AWS` · 저장소: [`bid-collector-public`](https://github.com/vittroi384/bid-collector-public)(공개판)
 - **KOSHA 작업환경 종합관리 플랫폼** · `공공 SI` — (주)아이티아이즈 일·학습 병행(2023.08~2024.02). 공지·자료실·팝업·환기수준 모니터링 4개 모듈을 화면부터 DB까지 구현. `Java` `Spring` `MyBatis` `PostgreSQL`
 
 ---
