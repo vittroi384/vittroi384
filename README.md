@@ -52,7 +52,7 @@ Java 21 · Spring Boot · PostgreSQL · TypeScript · Python · Docker · AWS ·
 - **출처별 독립 수집**: 출처마다 트랜잭션·실행 기록을 따로 두어 한 기관 장애가 다른 수집을 막지 않음. `(source, source_key)` upsert + 구간 60분 겹침으로 멱등 적재
 - **"회사 관련" 정의 한 곳**: 1주 수집 약 1만 3천 건 중 회사 관련 1,685건만 기본 표시, 목록·통계·엑셀·달력이 같은 기준을 공유
 - **명세보다 실제 응답**: 7일 구간 거부·오류 응답 형식 차이를 실측해 맞춤, 마감일은 상세 → hwpx → PDF → OCR 순으로 보완
-- **검증**: 자동 테스트 286개(Testcontainers PostgreSQL 통합 테스트 포함) · 5개 화면 폭에서 UI 점검
+- **검증**: 자동 테스트 320개(Testcontainers PostgreSQL 통합 테스트 포함) · 5개 화면 폭에서 UI 점검
 - **Stack**: `Java 21` `Spring Boot 4.2` `PostgreSQL 17` `Flyway` `three.js` `Docker` `AWS`
 - 저장소: [`bid-collector-public`](https://github.com/vittroi384/bid-collector-public) (공개판, 영업 기준 키워드·가중치는 예시 값)
 
@@ -91,7 +91,7 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 
 ## 실무
 
-- **KOSHA 작업환경 종합관리 플랫폼** · `공공 SI` — (주)아이티아이즈 일·학습 병행(2023.08~2024.02). 공지·자료실·팝업·환기수준 모니터링 4개 모듈을 화면부터 DB까지 구현. `Java` `Spring` `MyBatis` `PostgreSQL`
+- **KOSHA 작업환경 종합관리 플랫폼** · `공공 SI` — (주)아이티아이즈 일·학습 병행(2023.08~2024.03). 공지·자료실·팝업·환기수준 모니터링 4개 모듈을 화면부터 DB까지 구현. `Java` `Spring` `MyBatis` `PostgreSQL`
 
 ---
 
