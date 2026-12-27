@@ -15,7 +15,7 @@ Java 21 · Spring Boot · PostgreSQL · TypeScript · Python · Docker · AWS ·
 |---|---|
 | **실사용 시스템** | 사내: 강사 정산(TutorPay, 강의 1,142건) · 입찰공고 영업관리(v4.0) · 문서 RAG 챗봇 / 학교: 급식 알레르기 판별(1개교) |
 | **행사 운영** | 교육청 축전 스탬프 랠리 — 참여 약 6,100~8,100명(추정) · 도장 6,250건 · 장애 없이 운영 · 이후 행사 3개를 합쳐 방문객 약 1만 명 |
-| **공개 서비스** | GetQRMaker([getqrmaker.com](https://getqrmaker.com)) · LocalConvert([convert.getqrmaker.com](https://convert.getqrmaker.com)) — 10개 언어 |
+| **공개 서비스** | GetQRMaker([getqrmaker.com](https://getqrmaker.com)) — 10개 언어 |
 | **현업 요청 반영** | TutorPay 전환 뒤 담당자 3명의 요청 22건을 대장으로 관리하고, 반영 결과를 공유하며 버전별(v0.1~v0.12)로 배포 · 설계 결정은 ADR로 기록 |
 
 ---
@@ -99,7 +99,7 @@ URL·Wi-Fi·연락처·결제 링크 등 17종을 정적 QR로 만드는 10개 �
 
 | 프로젝트 | 설명 |
 |---|---|
-| [`file-converter`](https://github.com/vittroi384/file-converter) | LocalConvert([convert.getqrmaker.com](https://convert.getqrmaker.com)) — 파일을 업로드하지 않고 브라우저 안(WebAssembly)에서 변환하는 10개 언어 공개 서비스. 워커 풀·스마트 압축·관측성 구성 |
+| [`file-converter`](https://github.com/vittroi384/file-converter) | LocalConvert(현재 비공개) — 파일을 업로드하지 않고 브라우저 안(WebAssembly)에서 변환하는 10개 언어 웹서비스. 워커 풀·스마트 압축·관측성 구성 |
 | [`meal-allergen-checker`](https://github.com/vittroi384/meal-allergen-checker) | 급식 알레르기 자동 판별·알림 — NEIS 식단 자동 대조, 초등학교 1개교 배포, 순수 로직 테스트 78건 |
 | [`btc-trading-bot`](https://github.com/vittroi384/btc-trading-bot) | 업비트 시세 수집 → 가공 → 품질검사 데이터 파이프라인 + 모의매매 봇 |
 | [`fine`](https://github.com/vittroi384/fine) | 벌금형 소셜 습관 챌린지 앱 MVP — Expo + Supabase(RLS·Edge Functions) |
